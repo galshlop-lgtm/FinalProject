@@ -1,3 +1,6 @@
+-- Every SQLite connection that opens this database must enable foreign keys.
+PRAGMA foreign_keys = ON;
+
 BEGIN TRANSACTION;
 
 CREATE TABLE IF NOT EXISTS Users (
@@ -10,5 +13,23 @@ CREATE TABLE IF NOT EXISTS Users (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_Users_Username ON Users (Username);
+
+CREATE TABLE IF NOT EXISTS ReadingLists (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserId INTEGER NOT NULL REFERENCES Users (Id) ON DELETE CASCADE,
+    Name TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS IX_ReadingLists_UserId ON ReadingLists (UserId);
+
+CREATE TABLE IF NOT EXISTS Books (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ReadingListId INTEGER NOT NULL REFERENCES ReadingLists (Id) ON DELETE CASCADE,
+    Title TEXT NOT NULL,
+    Author TEXT NOT NULL,
+    IsRead INTEGER NOT NULL DEFAULT 0 CHECK (IsRead IN (0, 1))
+);
+
+CREATE INDEX IF NOT EXISTS IX_Books_ReadingListId ON Books (ReadingListId);
 
 COMMIT;
