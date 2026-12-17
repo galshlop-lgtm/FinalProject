@@ -1,8 +1,0 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="Brand">#006B63</Color>
-    <Color x:Key="Ink">#102628</Color>
-    <Color x:Key="Muted">#4B5966</Color>
-    <Color x:Key="Canvas">#F4F7F7</Color>
-    <Color x:Key="Line">#D7E2E1</Color>
-</ResourceDictionary>

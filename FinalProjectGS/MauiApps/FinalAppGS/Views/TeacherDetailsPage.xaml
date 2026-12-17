@@ -2,25 +2,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
              x:Class="FinalAppGS.Views.TeacherDetailsPage"
-             x:DataType="vm:TeacherDetailsViewModel">
+             x:DataType="vm:TeacherDetailsViewModel"
+             FlowDirection="RightToLeft">
 
     <ContentPage.BindingContext>
         <vm:TeacherDetailsViewModel />
     </ContentPage.BindingContext>
 
-    <ScrollView>
-        <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Text="{Binding Teacher.Name}" Style="{StaticResource Heading}" />
-            <Border>
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="מקצוע" Style="{StaticResource Caption}" />
-                    <Label Text="{Binding Teacher.Subject}" Style="{StaticResource Emphasis}" />
-                    <Label Text="ניסיון בהוראה" Style="{StaticResource Caption}" Margin="0,10,0,0" />
-                    <Label Text="{Binding Teacher.Experience}" />
-                    <Label Text="משך שיעור" Style="{StaticResource Caption}" Margin="0,10,0,0" />
-                    <Label Text="{Binding Duration}" />
-                </VerticalStackLayout>
-            </Border>
-        </VerticalStackLayout>
-    </ScrollView>
+    <Label Text="{Binding Description}" Margin="20" />
 </ContentPage>
