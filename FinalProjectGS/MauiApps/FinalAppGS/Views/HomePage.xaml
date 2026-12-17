@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
+             x:Class="FinalAppGS.Views.HomePage"
+             x:DataType="vm:HomeViewModel">
+
+    <ContentPage.BindingContext>
+        <vm:HomeViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Text="שפיץ" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Brand}" />
+            <Label Text="{Binding Heading}" Style="{StaticResource Heading}" />
+            <Border BackgroundColor="{StaticResource Brand}" StrokeThickness="0">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding NextLesson.Teacher.Subject}" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="{Binding NextLesson.Teacher.Name}" TextColor="White" />
+                    <BoxView HeightRequest="1" Color="#509D95" Margin="0,8" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Text="{Binding NextLesson.Day}" TextColor="White" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding NextLesson.Time}" TextColor="White"
+                               FontSize="22" FontAttributes="Bold" FlowDirection="LeftToRight" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="בתפריט הצד אפשר לעבור בין המורים, קביעת שיעור ולוח השיעורים."
+                   Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

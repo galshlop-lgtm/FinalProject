@@ -1,12 +1,36 @@
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="FinalAppGS.AppShell"
-    xmlns:local="clr-namespace:FinalAppGS"
-    Title="FinalAppGS">
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:FinalAppGS.Views"
+       xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
+       x:Class="FinalAppGS.AppShell"
+       x:DataType="vm:AppShellViewModel"
+       Title="{Binding AppName}"
+       FlowDirection="RightToLeft"
+       FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Brand}"
+       Shell.TitleColor="White"
+       Shell.ForegroundColor="White"
+       Shell.NavBarHasShadow="False">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.BindingContext>
+        <vm:AppShellViewModel />
+    </Shell.BindingContext>
 
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="24,30" BackgroundColor="{StaticResource Brand}">
+            <Label Text="{Binding AppName}" TextColor="White" FontSize="32" FontAttributes="Bold" />
+            <Label Text="מורים ושיעורים פרטיים" TextColor="White" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <ShellContent Title="{Binding HomeTitle}" Route="home"
+                  ContentTemplate="{DataTemplate views:HomePage}" />
+    <ShellContent Title="{Binding TeachersTitle}" Route="teachers"
+                  ContentTemplate="{DataTemplate views:TeachersPage}" />
+    <ShellContent Title="{Binding TeacherDetailsTitle}" Route="teacher-details"
+                  ContentTemplate="{DataTemplate views:TeacherDetailsPage}" />
+    <ShellContent Title="{Binding BookingTitle}" Route="booking"
+                  ContentTemplate="{DataTemplate views:BookingPage}" />
+    <ShellContent Title="{Binding LessonsTitle}" Route="lessons"
+                  ContentTemplate="{DataTemplate views:LessonsPage}" />
 </Shell>

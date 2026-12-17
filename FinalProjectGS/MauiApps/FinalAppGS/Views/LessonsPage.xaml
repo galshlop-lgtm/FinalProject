@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
+             xmlns:models="clr-namespace:FinalAppGS.Models"
+             x:Class="FinalAppGS.Views.LessonsPage"
+             x:DataType="vm:LessonsViewModel">
+
+    <ContentPage.BindingContext>
+        <vm:LessonsViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Text="{Binding Heading}" Style="{StaticResource Heading}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lessons}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Lesson">
+                        <Border>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Teacher.Subject}" Style="{StaticResource Emphasis}" />
+                                <Label Text="{Binding Teacher.Name}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">
+                                    <Label Text="{Binding Day}" />
+                                    <Label Grid.Column="1" Text="{Binding Time}" FlowDirection="LeftToRight" />
+                                </Grid>
+                                <Label Text="{Binding Status}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
