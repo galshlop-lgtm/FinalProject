@@ -1,86 +1,96 @@
-# מודלים ומסד נתונים של יומן הקריאה
+# שפיץ — מחלקות המודל ומסד הנתונים
 
-יומן הקריאה מאפשר למשתמשים לארגן ספרים ברשימות אישיות ולסמן אילו ספרים כבר קראו.
+לכל משתמש בשפיץ רשימת מורים אישית. כל רשומת מורה שייכת למשתמש אחד, וכל שיעור נקבע עם מורה אחד. אפשר להוסיף מורה לרשימה גם לפני שקובעים איתו שיעור.
 
-## תרשים מחלקות
+## תרשים מחלקות UML
 
 ```mermaid
 classDiagram
-    User "1" -- "0..*" ReadingList : owns
-    ReadingList "1" -- "0..*" Book : contains
-    User --> UserRole
-    AppSession --> UserRole
-    AppSession ..> User : SignIn
     class User {
         +int Id
         +string Username
+        +string PasswordHash
         +string FullName
         +string Email
-        +string PasswordHash
         +UserRole Role
+        +bool IsAdmin
     }
-    class UserRole {
-        <<enumeration>>
-        Guest
-        Registered
-        Admin
-    }
-    class ReadingList {
+    class Teacher {
         +int Id
         +int UserId
         +string Name
+        +string Subject
     }
-    class Book {
+    class Lesson {
         +int Id
-        +int ReadingListId
-        +string Title
-        +string Author
-        +bool IsRead
+        +int TeacherId
+        +DateTime StartsAt
+        +LessonStatus Status
     }
     class AppSession {
-        +int? UserId
-        +string? DisplayName
-        +UserRole Role
-        +bool IsAdmin
-        +SignIn(User authenticatedUser)
-        +SignOut()
+        <<static>>
+        +User? CurrentUser$
+        +UserRole CurrentRole$
+        +bool IsAdmin$
     }
     class AuthResult {
         +bool IsSuccess
-        +string? ErrorMessage
+        +string ErrorMessage
+        +User? AuthenticatedUser
     }
+    class UserRole {
+        <<enumeration>>
+        Guest = 0
+        Registered = 1
+        Admin = 2
+    }
+    class LessonStatus {
+        <<enumeration>>
+        Pending = 0
+        Confirmed = 1
+        Cancelled = 2
+    }
+    User "1" -- "0..*" Teacher : UserId
+    Teacher "1" -- "0..*" Lesson : TeacherId
+    User --> UserRole : Role
+    Lesson --> LessonStatus : Status
+    AppSession --> "0..1" User : CurrentUser
+    AppSession --> UserRole : CurrentRole
+    AuthResult --> "0..1" User : AuthenticatedUser
 ```
 
-## תרשים טבלאות
+המאפיין `User.IsAdmin` מחושב לפי התפקיד ומסומן ב־`[Ignore]`. המחלקה `AppSession` שומרת בזיכרון את המשתמש המחובר ומחזירה הרשאת אורח כשאין משתמש מחובר. המחלקה `AuthResult` מחזירה את תוצאת האימות, את המשתמש במקרה של הצלחה או הודעה במקרה של שגיאה.
+
+## תרשים טבלאות SQLite
 
 ```mermaid
 erDiagram
-    USERS ||--o{ READING_LISTS : owns
-    READING_LISTS ||--o{ BOOKS : contains
-    USERS {
-        integer Id PK
-        text Username UK
-        text FullName
-        text Email
-        text PasswordHash
-        integer Role
+    Users ||--o{ Teachers : UserId
+    Teachers ||--o{ Lessons : TeacherId
+    Users {
+        INTEGER Id PK
+        TEXT Username UK
+        TEXT PasswordHash
+        TEXT FullName
+        TEXT Email
+        INTEGER Role
     }
-    READING_LISTS {
-        integer Id PK
-        integer UserId FK
-        text Name
+    Teachers {
+        INTEGER Id PK
+        INTEGER UserId FK
+        TEXT Name
+        TEXT Subject
     }
-    BOOKS {
-        integer Id PK
-        integer ReadingListId FK
-        text Title
-        text Author
-        boolean IsRead
+    Lessons {
+        INTEGER Id PK
+        INTEGER TeacherId FK
+        INTEGER StartsAt
+        INTEGER Status
     }
 ```
 
-כל רשימת קריאה שייכת למשתמש אחד. כל רשומת ספר שייכת לרשימה אחת וכוללת שם ספר, שם מחבר וסימון קריאה. סקריפט ה־SQL מגדיר מחיקה מדורגת. כאשר אכיפת המפתחות הזרים פעילה, מחיקת משתמש מוחקת את הרשימות שלו ומחיקת רשימה מוחקת את רשומות הספרים שלה. יש להפעיל `PRAGMA foreign_keys = ON` בכל חיבור SQLite.
+השדה `Teachers.UserId` מפנה אל `Users.Id` והשדה `Lessons.TeacherId` מפנה אל `Teachers.Id`. כך אפשר למצוא את השיעורים של כל משתמש דרך רשימת המורים שלו. מועד השיעור נשמר ביחידות זמן של ‎.NET‎ ‏(`Ticks`). ברירת המחדל לחשבון חדש היא משתמש רשום ולשיעור חדש היא המתנה לאישור.
 
-טבלת `Users` מיועדת לחשבונות רשומים ולמנהלים. מצב אורח מיוצג בזיכרון באמצעות `AppSession`, שמחזיק את מזהה המשתמש, שמו ותפקידו לאחר התחברות. `AuthResult` מחזיר לשכבת התצוגה את תוצאת האימות.
+כשאכיפת המפתחות הזרים פעילה, מחיקת מורה מהרשימה מוחקת את השיעורים המקושרים אליו. מחיקת משתמש מוחקת את רשומות המורים שלו ואת השיעורים שלהם.
 
-[סקריפט יצירת הטבלאות ב־SQLite](../Queries/CreateMyProjectDB.sql)
+[מחלקות המודל](../FinalProjectGS/MauiApps/FinalAppGS/Models/) · [סקריפט יצירת הטבלאות](../Queries/CreateMyProjectDB.sql)
