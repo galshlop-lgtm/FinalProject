@@ -12,6 +12,9 @@
         <vm:AppShellViewModel />
     </Shell.BindingContext>
 
+    <!-- מסך ההתחברות נפתח ראשון ואינו מופיע בתפריט -->
+    <ShellContent Title="התחברות" Route="login" FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
     <ShellContent Title="{Binding HomeTitle}" Route="home"
                   ContentTemplate="{DataTemplate views:HomePage}" />
     <ShellContent Title="{Binding TeachersTitle}" Route="teachers"
