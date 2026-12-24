@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.RegisterPage"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:DataType="vm:RegisterViewModel"
+             Title="{Binding Title}"
+             FlowDirection="RightToLeft"
+             Shell.FlyoutBehavior="Disabled">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="שם משתמש" />
+            <Entry Text="{Binding Username, Mode=TwoWay}"
+                   Placeholder="הזן שם משתמש" />
+
+            <Label Text="אימייל" />
+            <Entry Text="{Binding Email, Mode=TwoWay}"
+                   Placeholder="example@email.com"
+                   Keyboard="Email" />
+
+            <Label Text="סיסמה" />
+            <Entry Text="{Binding Password, Mode=TwoWay}"
+                   Placeholder="הזן סיסמה"
+                   IsPassword="True" />
+
+            <Label Text="אימות סיסמה" />
+            <Entry Text="{Binding ConfirmPassword, Mode=TwoWay}"
+                   Placeholder="הזן את הסיסמה שוב"
+                   IsPassword="True" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+
+            <Button Text="הרשמה"
+                    Command="{Binding RegisterCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

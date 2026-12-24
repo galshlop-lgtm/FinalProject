@@ -1,4 +1,7 @@
 using Microsoft.Extensions.Logging;
+using Services;
+using ViewModels;
+using Views;
 
 namespace FinalAppGS;
 
@@ -14,6 +17,15 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+
+		// רישום השירות כ-Singleton (מופע יחיד לכל חיי האפליקציה)
+		builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
+
+		// רישום מסכי ההתחברות וההרשמה וה-ViewModels שלהם
+		builder.Services.AddTransient<LoginViewModel>();
+		builder.Services.AddTransient<LoginPage>();
+		builder.Services.AddTransient<RegisterViewModel>();
+		builder.Services.AddTransient<RegisterPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

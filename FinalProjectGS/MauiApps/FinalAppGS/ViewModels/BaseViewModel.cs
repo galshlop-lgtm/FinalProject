@@ -41,5 +41,11 @@ namespace ViewModels
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        // הצגת הודעה למשתמש
+        protected static async Task ShowAlertAsync(string title, string message, string cancel)
+        {
+            await Shell.Current.DisplayAlertAsync(title, message, cancel);
+        }
     }
 }

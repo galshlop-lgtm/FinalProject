@@ -1,6 +1,6 @@
 # FinalAppGS
 
-שפיץ, פרויקט הגמר ב־‎.NET MAUI 10: מסכים סטטיים, תפריט ושכבת Models בגישת MVVM.
+שפיץ, פרויקט הגמר ב־‎.NET MAUI 10: מסכי התחברות והרשמה, תפריט, שכבת Models ושירות SQLite בגישת MVVM.
 
 ## פתיחה ב־Visual Studio
 
