@@ -5,7 +5,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Views"
     Title="שפיץ"
-    FlowDirection="RightToLeft"
     FlyoutBehavior="Flyout">
 
     <!-- מסך ההתחברות מוגדר ראשון ולכן נפתח בהפעלה. הוא לא מופיע בתפריט -->

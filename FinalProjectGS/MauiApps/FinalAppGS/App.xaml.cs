@@ -9,6 +9,7 @@ public partial class App : Application
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(new AppShell());
+		// ב-Windows בעברית כפתורי התפריט והחזרה לא מגיבים כשמסגרת החלון מימין לשמאל. הדפים עצמם נשארים מימין לשמאל
+		return new Window(new AppShell()) { FlowDirection = FlowDirection.LeftToRight };
 	}
 }
