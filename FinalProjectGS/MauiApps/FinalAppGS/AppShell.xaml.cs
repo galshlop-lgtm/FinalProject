@@ -7,7 +7,8 @@ public partial class AppShell : Shell
 	public AppShell()
 	{
 		InitializeComponent();
-		// דף פנימי שלא מופיע בתפריט
+		// דפים פנימיים שלא מופיעים בתפריט
+		Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
 		Routing.RegisterRoute("TeacherDetailsPage", typeof(TeacherDetailsPage));
 	}
 }

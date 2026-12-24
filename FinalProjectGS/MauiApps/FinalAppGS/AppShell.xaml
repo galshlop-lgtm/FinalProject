@@ -8,7 +8,14 @@
     FlowDirection="RightToLeft"
     FlyoutBehavior="Flyout">
 
-    <!-- דף הבית מוגדר ראשון ולכן נפתח בהפעלה -->
+    <!-- מסך ההתחברות מוגדר ראשון ולכן נפתח בהפעלה. הוא לא מופיע בתפריט -->
+    <ShellContent
+        Title="התחברות"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage"
+        FlyoutItemIsVisible="False" />
+
+    <!-- הדפים שמוצגים בתפריט -->
     <FlyoutItem Title="דף הבית">
         <ShellContent
             Title="דף הבית"
@@ -16,7 +23,6 @@
             Route="HomePage" />
     </FlyoutItem>
 
-    <!-- שאר הדפים שמוצגים בתפריט -->
     <FlyoutItem Title="המורים שלי">
         <ShellContent
             Title="המורים שלי"
