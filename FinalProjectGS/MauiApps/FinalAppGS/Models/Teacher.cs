@@ -9,8 +9,8 @@ namespace Models
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
 
-        // המשתמש שהמורה נמצא ברשימה שלו (Users.Id)
-        [NotNull]
+        // המשתמש שהמורה נמצא ברשימה שלו (Users.Id). מפתח זר, ולכן מוגדר לו אינדקס
+        [Indexed, NotNull]
         public int UserId { get; set; }
 
         [NotNull]
