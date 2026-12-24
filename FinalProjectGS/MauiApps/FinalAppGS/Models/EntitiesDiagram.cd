@@ -18,5 +18,17 @@
       <FileName>Models\Lesson.cs</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="Models.AppSession">
+    <Position X="0.5" Y="3.5" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\AppSession.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Models.AuthResult">
+    <Position X="2.75" Y="3.5" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\AuthResult.cs</FileName>
+    </TypeIdentifier>
+  </Class>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

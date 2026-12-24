@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS Teachers (
     FOREIGN KEY (UserId) REFERENCES Users (Id)
 );
 
+-- אינדקס על המפתח הזר, לחיפוש מהיר של המורים של משתמש
+CREATE INDEX IF NOT EXISTS Teachers_UserId ON Teachers (UserId);
+
 -- טבלת השיעורים: כל שיעור נקבע עם מורה אחד
 CREATE TABLE IF NOT EXISTS Lessons (
     Id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -26,3 +29,6 @@ CREATE TABLE IF NOT EXISTS Lessons (
     Status TEXT NOT NULL DEFAULT 'Pending',     -- Pending / Confirmed / Cancelled
     FOREIGN KEY (TeacherId) REFERENCES Teachers (Id)
 );
+
+-- אינדקס על המפתח הזר, לחיפוש מהיר של השיעורים של מורה
+CREATE INDEX IF NOT EXISTS Lessons_TeacherId ON Lessons (TeacherId);
