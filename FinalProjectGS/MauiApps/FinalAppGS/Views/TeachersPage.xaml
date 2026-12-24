@@ -1,13 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
-             x:Class="FinalAppGS.Views.TeachersPage"
+             x:Class="Views.TeachersPage"
+             xmlns:vm="clr-namespace:ViewModels"
              x:DataType="vm:TeachersViewModel"
+             Title="{Binding Title}"
              FlowDirection="RightToLeft">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="{Binding Description}"
+               HorizontalOptions="Center" />
 
-    <ContentPage.BindingContext>
-        <vm:TeachersViewModel />
-    </ContentPage.BindingContext>
-
-    <Label Text="{Binding Description}" Margin="20" />
+        <Button Text="פרטי מורה"
+                Command="{Binding NavigateToTeacherDetailsCommand}" />
+    </VerticalStackLayout>
 </ContentPage>

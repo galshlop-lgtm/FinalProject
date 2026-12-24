@@ -1,28 +1,41 @@
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:views="clr-namespace:FinalAppGS.Views"
-       xmlns:vm="clr-namespace:FinalAppGS.ViewModels"
-       x:Class="FinalAppGS.AppShell"
-       x:DataType="vm:AppShellViewModel"
-       Title="{Binding AppName}"
-       FlowDirection="RightToLeft"
-       FlyoutBehavior="Flyout">
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FinalAppGS.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Views"
+    Title="שפיץ"
+    FlowDirection="RightToLeft"
+    FlyoutBehavior="Flyout">
 
-    <Shell.BindingContext>
-        <vm:AppShellViewModel />
-    </Shell.BindingContext>
+    <!-- דף הבית מוגדר ראשון ולכן נפתח בהפעלה -->
+    <FlyoutItem Title="דף הבית">
+        <ShellContent
+            Title="דף הבית"
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="HomePage" />
+    </FlyoutItem>
 
-    <!-- מסך ההתחברות נפתח ראשון ואינו מופיע בתפריט -->
-    <ShellContent Title="התחברות" Route="login" FlyoutItemIsVisible="False"
-                  ContentTemplate="{DataTemplate views:LoginPage}" />
-    <ShellContent Title="{Binding HomeTitle}" Route="home"
-                  ContentTemplate="{DataTemplate views:HomePage}" />
-    <ShellContent Title="{Binding TeachersTitle}" Route="teachers"
-                  ContentTemplate="{DataTemplate views:TeachersPage}" />
-    <ShellContent Title="{Binding TeacherDetailsTitle}" Route="teacher-details"
-                  ContentTemplate="{DataTemplate views:TeacherDetailsPage}" />
-    <ShellContent Title="{Binding BookingTitle}" Route="booking"
-                  ContentTemplate="{DataTemplate views:BookingPage}" />
-    <ShellContent Title="{Binding LessonsTitle}" Route="lessons"
-                  ContentTemplate="{DataTemplate views:LessonsPage}" />
+    <!-- שאר הדפים שמוצגים בתפריט -->
+    <FlyoutItem Title="המורים שלי">
+        <ShellContent
+            Title="המורים שלי"
+            ContentTemplate="{DataTemplate views:TeachersPage}"
+            Route="TeachersPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="קביעת שיעור">
+        <ShellContent
+            Title="קביעת שיעור"
+            ContentTemplate="{DataTemplate views:BookingPage}"
+            Route="BookingPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="השיעורים שלי">
+        <ShellContent
+            Title="השיעורים שלי"
+            ContentTemplate="{DataTemplate views:LessonsPage}"
+            Route="LessonsPage" />
+    </FlyoutItem>
+
 </Shell>
