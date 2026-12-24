@@ -1,9 +1,17 @@
-namespace FinalAppGS.Views;
+using ViewModels;
 
-public partial class BookingPage : ContentPage
+namespace Views
 {
-    public BookingPage()
+    public partial class BookingPage : ContentPage
     {
-        InitializeComponent();
+        public BookingPage() : this(new BookingViewModel())
+        {
+        }
+
+        public BookingPage(BookingViewModel viewModel)
+        {
+            InitializeComponent();
+            BindingContext = viewModel;
+        }
     }
 }

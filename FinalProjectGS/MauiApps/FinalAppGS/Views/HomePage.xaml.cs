@@ -1,9 +1,17 @@
-namespace FinalAppGS.Views;
+using ViewModels;
 
-public partial class HomePage : ContentPage
+namespace Views
 {
-    public HomePage()
+    public partial class HomePage : ContentPage
     {
-        InitializeComponent();
+        public HomePage() : this(new HomeViewModel())
+        {
+        }
+
+        public HomePage(HomeViewModel viewModel)
+        {
+            InitializeComponent();
+            BindingContext = viewModel;
+        }
     }
 }

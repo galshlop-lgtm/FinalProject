@@ -1,4 +1,4 @@
-using FinalAppGS.Views;
+using Views;
 
 namespace FinalAppGS;
 
@@ -7,6 +7,7 @@ public partial class AppShell : Shell
 	public AppShell()
 	{
 		InitializeComponent();
-		Routing.RegisterRoute("register", typeof(RegisterPage));
+		// דף פנימי שלא מופיע בתפריט
+		Routing.RegisterRoute("TeacherDetailsPage", typeof(TeacherDetailsPage));
 	}
 }

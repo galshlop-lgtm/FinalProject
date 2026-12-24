@@ -1,9 +1,17 @@
-namespace FinalAppGS.Views;
+using ViewModels;
 
-public partial class TeachersPage : ContentPage
+namespace Views
 {
-    public TeachersPage()
+    public partial class TeachersPage : ContentPage
     {
-        InitializeComponent();
+        public TeachersPage() : this(new TeachersViewModel())
+        {
+        }
+
+        public TeachersPage(TeachersViewModel viewModel)
+        {
+            InitializeComponent();
+            BindingContext = viewModel;
+        }
     }
 }
