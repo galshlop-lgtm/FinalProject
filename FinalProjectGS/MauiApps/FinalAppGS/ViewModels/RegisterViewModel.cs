@@ -117,7 +117,7 @@ namespace ViewModels
             if (isSuccess)
             {
                 await ShowAlertAsync("הצלחה", "החשבון נוצר בהצלחה! כעת ניתן להתחבר", "אישור");
-                // חזרה למסך ההתחברות
+                // חזרה למסך הקודם
                 await Shell.Current.GoToAsync("..");
             }
             else

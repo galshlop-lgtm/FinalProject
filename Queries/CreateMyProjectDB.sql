@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS Users (
     Username TEXT NOT NULL UNIQUE,
     Password TEXT NOT NULL,
     Email TEXT NOT NULL UNIQUE,
-    Role TEXT NOT NULL DEFAULT 'Registered'     -- Registered / Admin
+    Role TEXT NOT NULL DEFAULT 'Registered',    -- Registered / Admin
+    IsBlocked INTEGER NOT NULL DEFAULT 0        -- 0 פעיל, 1 חסום על ידי מנהל
 );
 
 -- טבלת המורים: כל מורה שייך לרשימה של משתמש אחד
