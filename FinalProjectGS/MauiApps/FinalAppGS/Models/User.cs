@@ -21,5 +21,12 @@ namespace Models
         // תפקיד המשתמש: Registered (רשום) או Admin (מנהל). אורח הוא מי שלא התחבר, ולכן לא נשמר בטבלה
         [NotNull]
         public string Role { get; set; } = "Registered";
+
+        // האם מנהל חסם את המשתמש. משתמש חסום לא יכול להתחבר
+        public bool IsBlocked { get; set; }
+
+        // התפקיד בעברית, לתצוגה בלבד. לא נשמר בטבלה
+        [Ignore]
+        public string RoleText => Role == "Admin" ? "מנהל" : "משתמש רשום";
     }
 }
