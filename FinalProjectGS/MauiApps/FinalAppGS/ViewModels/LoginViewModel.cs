@@ -72,6 +72,9 @@ namespace ViewModels
             if (user == null)
                 return new AuthResult { IsSuccess = false, ErrorMessage = "שם משתמש או סיסמה שגויים" };
 
+            if (user.IsBlocked)
+                return new AuthResult { IsSuccess = false, ErrorMessage = "החשבון נחסם על ידי מנהל" };
+
             return new AuthResult { IsSuccess = true, AuthenticatedUser = user };
         }
 

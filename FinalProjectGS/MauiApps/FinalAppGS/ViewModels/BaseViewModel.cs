@@ -47,5 +47,11 @@ namespace ViewModels
         {
             await Shell.Current.DisplayAlertAsync(title, message, cancel);
         }
+
+        // הצגת שאלת אישור. מחזירה true אם המשתמש אישר
+        protected static async Task<bool> ShowConfirmAsync(string title, string message, string accept, string cancel)
+        {
+            return await Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
+        }
     }
 }

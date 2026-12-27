@@ -4,44 +4,72 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Views"
+    xmlns:vm="clr-namespace:ViewModels"
+    x:DataType="vm:AppShellViewModel"
     Title="שפיץ"
-    FlowDirection="RightToLeft"
     FlyoutBehavior="Flyout">
 
-    <!-- מסך ההתחברות מוגדר ראשון ולכן נפתח בהפעלה. הוא לא מופיע בתפריט -->
-    <ShellContent
-        Title="התחברות"
-        ContentTemplate="{DataTemplate views:LoginPage}"
-        Route="LoginPage"
-        FlyoutItemIsVisible="False" />
+    <!-- דף הפתיחה: מוצג לאורח בלבד, ומוגדר ראשון ולכן נפתח בהפעלה -->
+    <FlyoutItem Title="ברוכים הבאים" IsVisible="{Binding IsGuest}">
+        <ShellContent
+            Title="ברוכים הבאים"
+            ContentTemplate="{DataTemplate views:WelcomePage}"
+            Route="WelcomePage" />
+    </FlyoutItem>
 
-    <!-- הדפים שמוצגים בתפריט -->
-    <FlyoutItem Title="דף הבית">
+    <!-- דפים למשתמש מחובר: רשום או מנהל -->
+    <FlyoutItem Title="דף הבית" IsVisible="{Binding IsLoggedIn}">
         <ShellContent
             Title="דף הבית"
             ContentTemplate="{DataTemplate views:HomePage}"
             Route="HomePage" />
     </FlyoutItem>
 
-    <FlyoutItem Title="המורים שלי">
+    <FlyoutItem Title="המורים שלי" IsVisible="{Binding IsLoggedIn}">
         <ShellContent
             Title="המורים שלי"
             ContentTemplate="{DataTemplate views:TeachersPage}"
             Route="TeachersPage" />
     </FlyoutItem>
 
-    <FlyoutItem Title="קביעת שיעור">
+    <FlyoutItem Title="קביעת שיעור" IsVisible="{Binding IsLoggedIn}">
         <ShellContent
             Title="קביעת שיעור"
             ContentTemplate="{DataTemplate views:BookingPage}"
             Route="BookingPage" />
     </FlyoutItem>
 
-    <FlyoutItem Title="השיעורים שלי">
+    <FlyoutItem Title="השיעורים שלי" IsVisible="{Binding IsLoggedIn}">
         <ShellContent
             Title="השיעורים שלי"
             ContentTemplate="{DataTemplate views:LessonsPage}"
             Route="LessonsPage" />
     </FlyoutItem>
+
+    <FlyoutItem Title="הפרופיל שלי" IsVisible="{Binding IsLoggedIn}">
+        <ShellContent
+            Title="הפרופיל שלי"
+            ContentTemplate="{DataTemplate views:ProfilePage}"
+            Route="ProfilePage" />
+    </FlyoutItem>
+
+    <!-- דף למנהל בלבד -->
+    <FlyoutItem Title="ניהול משתמשים" IsVisible="{Binding IsAdmin}">
+        <ShellContent
+            Title="ניהול משתמשים"
+            ContentTemplate="{DataTemplate views:AdminUsersPage}"
+            Route="AdminUsersPage" />
+    </FlyoutItem>
+
+    <!-- שורת סטטוס וכפתור התנתקות: מוצגים למשתמש מחובר -->
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="20" Spacing="10"
+                             FlowDirection="RightToLeft"
+                             IsVisible="{Binding IsLoggedIn}">
+            <Label Text="{Binding StatusText}" />
+            <Button Text="התנתקות"
+                    Command="{Binding LogoutCommand}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
 
 </Shell>

@@ -21,11 +21,15 @@ public static class MauiProgram
 		// רישום השירות כ-Singleton (מופע יחיד לכל חיי האפליקציה)
 		builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
 
-		// רישום מסכי ההתחברות וההרשמה וה-ViewModels שלהם
+		// רישום המסכים שמשתמשים בשירות וה-ViewModels שלהם
 		builder.Services.AddTransient<LoginViewModel>();
 		builder.Services.AddTransient<LoginPage>();
 		builder.Services.AddTransient<RegisterViewModel>();
 		builder.Services.AddTransient<RegisterPage>();
+		builder.Services.AddTransient<ProfileViewModel>();
+		builder.Services.AddTransient<ProfilePage>();
+		builder.Services.AddTransient<AdminUsersViewModel>();
+		builder.Services.AddTransient<AdminUsersPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

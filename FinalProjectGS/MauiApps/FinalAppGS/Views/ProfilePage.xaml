@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Views.ProfilePage"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:DataType="vm:ProfileViewModel"
+             Title="{Binding Title}"
+             FlowDirection="RightToLeft">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="{Binding RoleText, StringFormat='רמת הרשאה: {0}'}" />
+
+            <Label Text="שם משתמש" />
+            <Entry Text="{Binding Username, Mode=TwoWay}"
+                   Placeholder="הזן שם משתמש" />
+
+            <Label Text="אימייל" />
+            <Entry Text="{Binding Email, Mode=TwoWay}"
+                   Placeholder="example@email.com"
+                   Keyboard="Email" />
+
+            <Button Text="עדכון פרטים"
+                    Command="{Binding UpdateDetailsCommand}" />
+
+            <Label Text="סיסמה נוכחית" />
+            <Entry Text="{Binding CurrentPassword, Mode=TwoWay}"
+                   Placeholder="הזן את הסיסמה הנוכחית"
+                   IsPassword="True" />
+
+            <Label Text="סיסמה חדשה" />
+            <Entry Text="{Binding NewPassword, Mode=TwoWay}"
+                   Placeholder="הזן סיסמה חדשה"
+                   IsPassword="True" />
+
+            <Label Text="אימות סיסמה חדשה" />
+            <Entry Text="{Binding ConfirmPassword, Mode=TwoWay}"
+                   Placeholder="הזן את הסיסמה החדשה שוב"
+                   IsPassword="True" />
+
+            <Button Text="שינוי סיסמה"
+                    Command="{Binding ChangePasswordCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
